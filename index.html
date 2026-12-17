@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Реєстрація користувача</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <form id="registrationForm" class="form" novalidate>
+      <h1 class="form__title">Реєстрація</h1>
+      <p class="form__subtitle">Заповніть усі обов'язкові поля</p>
+
+      <!-- Ім'я -->
+      <div class="form__group">
+        <label for="name" class="form__label">Ім'я <span class="required">*</span></label>
+        <input type="text" id="name" name="name" class="form__input" placeholder="Введіть ім'я" autocomplete="given-name" />
+        <small class="form__error" id="nameError"></small>
+      </div>
+
+      <!-- Email -->
+      <div class="form__group">
+        <label for="email" class="form__label">Email <span class="required">*</span></label>
+        <input type="email" id="email" name="email" class="form__input" placeholder="example@mail.com" autocomplete="email" />
+        <small class="form__error" id="emailError"></small>
+      </div>
+
+      <!-- Пароль -->
+      <div class="form__group">
+        <label for="password" class="form__label">Пароль <span class="required">*</span></label>
+        <div class="form__password-wrapper">
+          <input type="password" id="password" name="password" class="form__input" placeholder="Мінімум 6 символів" autocomplete="new-password" />
+          <button type="button" class="form__toggle-password" id="togglePassword" aria-label="Показати пароль">👁</button>
+        </div>
+        <small class="form__error" id="passwordError"></small>
+      </div>
+
+      <!-- Підтвердження пароля -->
+      <div class="form__group">
+        <label for="confirmPassword" class="form__label">Підтвердження пароля <span class="required">*</span></label>
+        <div class="form__password-wrapper">
+          <input type="password" id="confirmPassword" name="confirmPassword" class="form__input" placeholder="Повторіть пароль" autocomplete="new-password" />
+          <button type="button" class="form__toggle-password" id="toggleConfirmPassword" aria-label="Показати пароль">👁</button>
+        </div>
+        <small class="form__error" id="confirmPasswordError"></small>
+      </div>
+
+      <!-- Тип події (додаткове поле) -->
+      <div class="form__group">
+        <label for="eventType" class="form__label">Тип події</label>
+        <select id="eventType" name="eventType" class="form__input">
+          <option value="">— Оберіть —</option>
+          <option value="conference">Конференція</option>
+          <option value="workshop">Воркшоп</option>
+          <option value="meetup">Мітап</option>
+        </select>
+      </div>
+
+      <!-- Формат участі (додаткове поле) -->
+      <div class="form__group">
+        <span class="form__label">Формат участі</span>
+        <div class="form__radio-group">
+          <label class="form__radio">
+            <input type="radio" name="format" value="online" checked />
+            <span>Online</span>
+          </label>
+          <label class="form__radio">
+            <input type="radio" name="format" value="offline" />
+            <span>Offline</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Про себе (додаткове поле) -->
+      <div class="form__group">
+        <label for="bio" class="form__label">Кілька слів про себе</label>
+        <textarea id="bio" name="bio" class="form__input form__textarea" rows="3" placeholder="Розкажіть про себе (необов'язково)"></textarea>
+      </div>
+
+      <!-- Погодження з умовами -->
+      <div class="form__group form__group--checkbox">
+        <label class="form__checkbox">
+          <input type="checkbox" id="terms" name="terms" />
+          <span>Я погоджуюсь з <a href="#" class="form__link">умовами реєстрації</a> <span class="required">*</span></span>
+        </label>
+        <small class="form__error" id="termsError"></small>
+      </div>
+
+      <!-- Кнопки -->
+      <div class="form__actions">
+        <button type="submit" class="btn btn--primary" id="submitBtn">Надіслати</button>
+        <button type="button" class="btn btn--secondary" id="clearBtn">Очистити</button>
+      </div>
+
+      <!-- Повідомлення про успіх -->
+      <div class="form__success" id="successMessage" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
